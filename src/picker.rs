@@ -7,15 +7,15 @@ use mod_api::serde_json;
 use mod_api::{ClientHost, Compound, Tag, DrawContext, Hand, Host, ItemStack, LevelRef, LivingRef, PayloadCodec, PayloadId, PlayerRef, Registrar, ServerHost, Text, ToServer};
 use std::sync::{LazyLock, Mutex, MutexGuard, OnceLock};
 
-const MOD: &str = "physblock";
+const MOD: &str = "loconautics";
 const KEY: &str = "variant_picker";
 const LABEL: &str = "key.loconautics.variant_picker";
 const WIDGETS: &str = "create:gui/widgets";
 
 /// `variant_families/`: a file per family.
 const FILES: [&str; 2] = [
-    include_str!("../../../data/loconautics/variant_families/bolted_casing.json"),
-    include_str!("../../../data/loconautics/variant_families/grate.json"),
+    include_str!("bolted_casing.json"),
+    include_str!("grate.json"),
 ];
 /// `ColorOrder`
 const ORDER: [&str; 21] = [
