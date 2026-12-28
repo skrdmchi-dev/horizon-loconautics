@@ -1,0 +1,7 @@
+{
+  "parent": "loconautics:item/red_analog_controller",
+  "textures": {
+    "6": "loconautics:block/analogcontroller/purple/body",
+    "particle": "loconautics:block/analogcontroller/purple/particle"
+  }
+}

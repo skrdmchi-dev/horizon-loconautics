@@ -1,0 +1,38 @@
+{
+  "template": "minecraft:stone",
+  "properties": {
+    "map_color": 6,
+    "hardness": 3.5,
+    "explosion_resistance": 3.5,
+    "requires_tool": true,
+    "sounds": "minecraft:netherite_block",
+    "occludes": false
+  },
+  "state_properties": {
+    "connected": {
+      "type": "boolean"
+    },
+    "facing": {
+      "type": "enum",
+      "values": [
+        "east",
+        "north",
+        "south",
+        "west"
+      ]
+    },
+    "placement": {
+      "type": "enum",
+      "values": [
+        "bottom",
+        "center",
+        "top"
+      ]
+    }
+  },
+  "default_state": {
+    "connected": "false",
+    "facing": "north",
+    "placement": "center"
+  }
+}

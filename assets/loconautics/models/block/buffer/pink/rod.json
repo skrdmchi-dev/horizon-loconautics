@@ -1,0 +1,7 @@
+{
+  "parent": "loconautics:block/buffer/red/rod",
+  "textures": {
+    "0": "loconautics:block/buffer/pink/buffer",
+    "particle": "loconautics:block/buffer/pink/buffer"
+  }
+}

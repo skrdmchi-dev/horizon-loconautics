@@ -1,0 +1,6 @@
+{
+  "parent": "loconautics:item/red_conductors_goggles",
+  "textures": {
+    "0": "loconautics:item/conductors_hat/green"
+  }
+}

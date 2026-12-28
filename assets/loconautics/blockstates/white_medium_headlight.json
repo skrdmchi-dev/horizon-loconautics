@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "loconautics:block/headlight/white/medium"
+    },
+    "facing=east": {
+      "model": "loconautics:block/headlight/white/medium",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "loconautics:block/headlight/white/medium",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "loconautics:block/headlight/white/medium",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "loconautics:block/headlight/white/medium",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "loconautics:block/headlight/white/medium",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "template": "minecraft:stone",
+  "properties": {
+    "map_color": 6,
+    "hardness": 3.5,
+    "explosion_resistance": 3.5,
+    "requires_tool": true,
+    "sounds": "minecraft:netherite_block",
+    "occludes": false
+  },
+  "state_properties": {
+    "face": {
+      "type": "enum",
+      "values": [
+        "ceiling",
+        "floor",
+        "wall"
+      ]
+    },
+    "facing": {
+      "type": "enum",
+      "values": [
+        "east",
+        "north",
+        "south",
+        "west"
+      ]
+    },
+    "slot_bottom_left": {
+      "type": "boolean"
+    },
+    "slot_bottom_right": {
+      "type": "boolean"
+    },
+    "slot_top_left": {
+      "type": "boolean"
+    },
+    "slot_top_right": {
+      "type": "boolean"
+    }
+  },
+  "default_state": {
+    "face": "wall",
+    "facing": "north",
+    "slot_bottom_left": "false",
+    "slot_bottom_right": "false",
+    "slot_top_left": "false",
+    "slot_top_right": "false"
+  }
+}

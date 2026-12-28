@@ -5,6 +5,7 @@ mod joined;
 mod palette;
 mod picker;
 mod sprites;
+mod transmission;
 
 use glamx::IVec3;
 use mod_api::{
@@ -180,6 +181,104 @@ impl BlockPart for Dyed {
     }
 }
 
+struct ToggleProp(&'static str);
+
+#[mod_api::horizon_part]
+impl BlockPart for ToggleProp {
+    fn use_without_item(&self, host: &mut dyn ServerHost, e: &mut mod_api::UseWithoutItemEvent<'_>) -> Option<InteractionResult> {
+        let player = host.player(e.click.player)?;
+        if player.may_build(&*host) != Some(true) {
+            return Some(InteractionResult::Fail);
+        }
+        let level = player.entity().level(&*host)?;
+        let state = host.block_state_string(e.state)?;
+        let st = pb::State::new(&state);
+        let cur = st.is(self.0);
+        let next = st.with(self.0, if cur { "false" } else { "true" });
+        let id = host.block_state_id(&next)?;
+        let _ = level.set_block(host, e.click.pos, id, BlockUpdateFlags::CLIENTS | BlockUpdateFlags::NEIGHBORS);
+        let at = [e.click.pos[0] as f64 + 0.5, e.click.pos[1] as f64 + 0.5, e.click.pos[2] as f64 + 0.5];
+        pb::play_sound(host, level, "minecraft:block.lever.click", at, SoundSource::Blocks, 0.5, if cur { 0.5 } else { 0.6 });
+        Some(InteractionResult::Success)
+    }
+}
+
+struct FacingBlock {
+    horizontal: bool,
+    dyeable: bool,
+    toggle_prop: Option<&'static str>,
+}
+
+#[mod_api::horizon_part]
+impl BlockPart for FacingBlock {
+    fn state_for_placement(&self, level: &dyn mod_api::LevelHost, e: &mut mod_api::StateForPlacementEvent<'_>) -> Option<Option<mod_api::BlockState>> {
+        let base = level.state_string(e.state)?;
+        let dir = if self.horizontal {
+            let y = e.context.yaw.rem_euclid(360.0);
+            if !(45.0..315.0).contains(&y) { "north" }
+            else if y < 135.0 { "east" }
+            else if y < 225.0 { "south" }
+            else { "west" }
+        } else {
+            match e.context.face {
+                mod_api::Direction::Down => "down",
+                mod_api::Direction::Up => "up",
+                mod_api::Direction::North => "north",
+                mod_api::Direction::South => "south",
+                mod_api::Direction::West => "west",
+                mod_api::Direction::East => "east",
+            }
+        };
+        let next = pb::State::new(&base).with("facing", dir);
+        level.block_state_id(&next).map(Some)
+    }
+
+    fn use_item_on(&self, host: &mut dyn ServerHost, e: &mut mod_api::UseItemOnEvent<'_>) -> Option<InteractionResult> {
+        if !self.dyeable {
+            return None;
+        }
+        let c = e.click;
+        let id = c.stack?.item().id(&*host).to_string();
+        let dye = id.strip_prefix("minecraft:").and_then(|d| d.strip_suffix("_dye"))?;
+        let state = host.block_state_string(e.state)?;
+        let new = painted(&state, dye)?;
+        let player = host.player(c.player)?;
+        if player.may_build(&*host) != Some(true) {
+            return Some(InteractionResult::Fail);
+        }
+        let level = player.entity().level(&*host)?;
+        if let Some(b) = host.block_state_id(&new) {
+            let _ = level.set_block(host, c.pos, b, BlockUpdateFlags::CLIENTS | BlockUpdateFlags::NEIGHBORS);
+        }
+        if !player.has_infinite_materials(&*host).unwrap_or(false) {
+            let living = mod_api::LivingRef::new(player.entity());
+            let left = living.hand_item(&*host, c.hand).and_then(|s| s.shrink(1));
+            let _ = living.set_hand_item(host, c.hand, left);
+        }
+        let at = [c.pos[0] as f64 + 0.5, c.pos[1] as f64 + 0.5, c.pos[2] as f64 + 0.5];
+        pb::play_sound(host, level, "minecraft:item.dye.use", at, SoundSource::Blocks, 1.0, 1.0);
+        Some(InteractionResult::Success)
+    }
+
+    fn use_without_item(&self, host: &mut dyn ServerHost, e: &mut mod_api::UseWithoutItemEvent<'_>) -> Option<InteractionResult> {
+        let prop = self.toggle_prop?;
+        let player = host.player(e.click.player)?;
+        if player.may_build(&*host) != Some(true) {
+            return Some(InteractionResult::Fail);
+        }
+        let level = player.entity().level(&*host)?;
+        let state = host.block_state_string(e.state)?;
+        let st = pb::State::new(&state);
+        let cur = st.is(prop);
+        let next = st.with(prop, if cur { "false" } else { "true" });
+        let id = host.block_state_id(&next)?;
+        let _ = level.set_block(host, e.click.pos, id, BlockUpdateFlags::CLIENTS | BlockUpdateFlags::NEIGHBORS);
+        let at = [e.click.pos[0] as f64 + 0.5, e.click.pos[1] as f64 + 0.5, e.click.pos[2] as f64 + 0.5];
+        pb::play_sound(host, level, "minecraft:block.lever.click", at, SoundSource::Blocks, 0.5, if cur { 0.5 } else { 0.6 });
+        Some(InteractionResult::Success)
+    }
+}
+
 #[derive(Default)]
 struct Loconautics;
 
@@ -187,16 +286,25 @@ struct Loconautics;
 impl Hooks for Loconautics {
     fn register(&self, r: &mut dyn Registrar, _cx: &RegistrationContext) {
         picker::register(r);
+        transmission::register(r);
         for i in 0..COLORS {
             let base = bolted_name(i);
             let casing = format!("{base}_casing");
             let shaft = format!("{base}_encased_shaft");
+            let cog = format!("{base}_encased_cogwheel");
+            let large_cog = format!("{base}_encased_large_cogwheel");
             let key = r.block_key(&casing);
             r.block_part(key, Dyed);
             pb::wrench::allow(&casing);
             pb::encasing::shaft(&casing, &shaft, Some(&casing));
             pb::fluids::register_encased_pipe(&format!("{base}_encased_fluid_pipe"));
             pb::kinetics::KineticBlock::new(&shaft).register(r);
+            pb::kinetics::KineticBlock::new(&cog)
+                .cog(pb::kinetics::Cog::Small)
+                .register(r);
+            pb::kinetics::KineticBlock::new(&large_cog)
+                .cog(pb::kinetics::Cog::Large)
+                .register(r);
             let block = casing.clone();
             pb::clicks::takes(&casing, move |_, held| is_dye(held) || filled(&block, held, 0).is_some());
         }
@@ -207,7 +315,55 @@ impl Hooks for Loconautics {
                 r.block_part(key, Dyed);
                 pb::clicks::takes(&id, |_, held| is_dye(held));
             }
+            let ns = format!("loconautics:{c}_nozzle_socket");
+            let key = r.block_key(&ns);
+            r.block_part(key, FacingBlock { horizontal: false, dyeable: true, toggle_prop: None });
+            pb::wrench::allow(&ns);
+            pb::clicks::takes(&ns, |_, held| is_dye(held));
         }
+        for c in DYES {
+            for suffix in ["analog_controller", "buffer", "dashboard"] {
+                let id = format!("loconautics:{c}_{suffix}");
+                let key = r.block_key(&id);
+                r.block_part(key, FacingBlock { horizontal: true, dyeable: true, toggle_prop: None });
+                pb::wrench::allow(&id);
+                pb::clicks::takes(&id, |_, held| is_dye(held));
+            }
+            for size in ["small", "medium", "big", "double"] {
+                let id = format!("loconautics:{c}_{size}_headlight");
+                let key = r.block_key(&id);
+                r.block_part(key, FacingBlock { horizontal: false, dyeable: true, toggle_prop: Some("powered") });
+                pb::wrench::allow(&id);
+                pb::clicks::takes(&id, |_, held| is_dye(held));
+            }
+        }
+        // Kinetic single blocks
+        pb::kinetics::KineticBlock::new("loconautics:turntable_bearing")
+            .stress_impact(4.0)
+            .register(r);
+        pb::wrench::allow("loconautics:turntable_bearing");
+        pb::kinetics::KineticBlock::new("loconautics:hose_winch")
+            .stress_impact(4.0)
+            .register(r);
+        pb::wrench::allow("loconautics:hose_winch");
+
+        // Non-kinetic single blocks
+        for (id, horiz, toggle) in [
+            ("loconautics:bearing_axle", true, None),
+            ("loconautics:turntable_plate", false, None),
+            ("loconautics:knuckle", true, Some("connected")),
+            ("loconautics:copycat_headstock", false, None),
+            ("loconautics:locomotive_gauge", true, None),
+            ("loconautics:hose_connector", false, None),
+        ] {
+            let key = r.block_key(id);
+            r.block_part(key, FacingBlock { horizontal: horiz, dyeable: false, toggle_prop: toggle });
+            pb::wrench::allow(id);
+        }
+        let hn_key = r.block_key("loconautics:hose_nozzle");
+        r.block_part(hn_key, ToggleProp("powered"));
+        pb::wrench::allow("loconautics:hose_nozzle");
+        pb::wrench::allow("loconautics:copycat_light");
     }
 
     fn sprite_source_read(&self, _cx: &RegistrationContext, e: &mut mod_api::SpriteSourceReadEvent<'_>) {

@@ -1,0 +1,7 @@
+{
+  "parent": "loconautics:block/headlight/red/medium",
+  "textures": {
+    "0": "loconautics:block/headlight/light_blue/medium",
+    "particle": "loconautics:block/headlight/light_blue/medium"
+  }
+}

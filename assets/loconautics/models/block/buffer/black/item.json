@@ -1,0 +1,6 @@
+{
+  "parent": "loconautics:block/buffer/red/item",
+  "textures": {
+    "1": "loconautics:block/buffer/black/buffer"
+  }
+}

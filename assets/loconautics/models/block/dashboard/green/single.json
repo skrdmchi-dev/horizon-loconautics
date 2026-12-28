@@ -1,0 +1,7 @@
+{
+  "parent": "loconautics:block/dashboard/red/single",
+  "textures": {
+    "0": "loconautics:block/dashboard/green",
+    "particle": "loconautics:block/dashboard/green"
+  }
+}

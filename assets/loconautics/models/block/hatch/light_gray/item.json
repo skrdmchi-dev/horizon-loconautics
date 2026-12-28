@@ -1,0 +1,7 @@
+{
+  "parent": "loconautics:block/hatch/red/item",
+  "textures": {
+    "0": "loconautics:block/hatch/light_gray/socket",
+    "particle": "loconautics:block/hatch/light_gray/socket"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "loconautics:block/buffer/red/sleeve",
+  "textures": {
+    "0": "loconautics:block/buffer/green/buffer",
+    "particle": "loconautics:block/buffer/green/buffer"
+  }
+}

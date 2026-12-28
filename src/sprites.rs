@@ -138,6 +138,40 @@ pub(crate) fn answer(event: &mut mod_api::SpriteSourceReadEvent<'_>) {
             cut(&mut out, &format!("physblock:loconautics/{to}"), w, h, &sheet);
         }
     }
+    // Recolor non-experimental colored blocks & items from their red textures in the jar.
+    let raw_file = |tex_path: &str| {
+        let bytes = files.read(&id(&format!("loconautics:textures/{tex_path}.png"))?);
+        bytes.and_then(|b| rgba(&b))
+    };
+    let dye_only: [(&str, &str); 9] = [
+        ("block/analogcontroller/red/body", "block/analogcontroller/{c}/body"),
+        ("block/analogcontroller/red/particle", "block/analogcontroller/{c}/particle"),
+        ("block/buffer/red/buffer", "block/buffer/{c}/buffer"),
+        ("block/dashboard/red", "block/dashboard/{c}"),
+        ("block/headlight/red/small", "block/headlight/{c}/small"),
+        ("block/headlight/red/medium", "block/headlight/{c}/medium"),
+        ("block/headlight/red/big", "block/headlight/{c}/big"),
+        ("block/headlight/red/double", "block/headlight/{c}/double"),
+        ("item/conductors_hat/red", "item/conductors_hat/{c}"),
+    ];
+    for (src_path, dst_tpl) in dye_only {
+        let Some((w, h, first)) = raw_file(src_path) else { continue };
+        for color in DYES {
+            if color == FROM { continue; }
+            let target = dst_tpl.replace("{c}", color);
+            if let (Some(rgba), Some(sprite)) = (colors.paint(&first, color), id(&format!("loconautics:{target}"))) {
+                out.push(SpriteSourceOutput::Pixels { sprite, width: w as u32, height: h as u32, rgba });
+            }
+        }
+    }
+    if let Some((w, h, first)) = raw_file("block/hatch/red/socket") {
+        for color in DYES.into_iter().chain([PLAIN]) {
+            if color == FROM { continue; }
+            if let (Some(rgba), Some(sprite)) = (colors.paint(&first, color), id(&format!("loconautics:block/hatch/{color}/socket"))) {
+                out.push(SpriteSourceOutput::Pixels { sprite, width: w as u32, height: h as u32, rgba });
+            }
+        }
+    }
     event.output.extend(out);
 }
 
