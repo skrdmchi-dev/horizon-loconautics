@@ -6,6 +6,7 @@ mod palette;
 mod picker;
 mod sprites;
 mod transmission;
+mod variant_data;
 
 use glamx::IVec3;
 use mod_api::{

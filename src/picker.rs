@@ -13,10 +13,7 @@ const LABEL: &str = "key.loconautics.variant_picker";
 const WIDGETS: &str = "create:gui/widgets";
 
 /// `variant_families/`: a file per family.
-const FILES: [&str; 2] = [
-    include_str!("bolted_casing.json"),
-    include_str!("grate.json"),
-];
+use super::variant_data::FILES;
 /// `ColorOrder`
 const ORDER: [&str; 21] = [
     "white", "light_gray", "gray", "black", "brown", "red", "orange", "yellow", "lime", "green", "cyan", "light_blue", "blue", "purple",
