@@ -1,0 +1,25 @@
+id = "loconautics"
+name = "Loconautics"
+version = "0.1.0"
+description = "Loconautics port for Horizon, connects to physblock API"
+authors = []
+license = "GPL-3.0-only"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+namespaces = ["loconautics"]
+
+[dependencies]
+physblock = "^0.1"
+
+[native]
+game = "26.4.1"
+horizon = "32847fd831fbc510add5a2596e3350a8df2d0790"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
+
+[[jar]]
+id = "loconautics"
+version = "0.1.5BETA"
+sha512 = "53d4a921b5dad147f49d81dfea06f523aafbc92b41da34f4772b5ca95df469261715eb9659cc1b44499164c0fff2486cabde67fbe6968468826caaaa141dbe67"
+url = "https://cdn.modrinth.com/data/VeDZqxHa/versions/dG5XuXq7/loconautics-0.1.5BETA.jar"
+take = ["assets/loconautics"]
