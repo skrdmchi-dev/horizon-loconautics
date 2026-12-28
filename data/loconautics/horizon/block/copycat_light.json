@@ -7,6 +7,6 @@
     "requires_tool": true,
     "sounds": "minecraft:netherite_block",
     "occludes": false,
-    "light_level": 15
+    "light": 15
   }
 }
