@@ -1,5 +1,5 @@
 {
   "sources": [
-    { "type": "physblock:loconautics_sheets" }
+    { "type": "loconautics:loconautics_colors" }
   ]
 }

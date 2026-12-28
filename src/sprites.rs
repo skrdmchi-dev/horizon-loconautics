@@ -9,7 +9,7 @@ use mod_api::{Identifier, ResourceReader, SpriteSourceOutput};
 use std::collections::HashMap;
 
 /// The source in `assets/minecraft/atlases/blocks.json`.
-pub(crate) const SOURCE: &str = "physblock:loconautics_colors";
+pub(crate) const SOURCE: &str = "loconautics:loconautics_colors";
 const FROM: &str = "red";
 /// A sheet of 8 by 8 tiles is cut in 2 by 2 pictures, see [`super::joined`].
 const GRID: usize = 2;
@@ -101,7 +101,7 @@ pub(crate) fn answer(event: &mut mod_api::SpriteSourceReadEvent<'_>) {
         let (w, h, first) = red;
         let new = colors.paint(first, color);
         if let Some(sheet) = sheet {
-            cut(&mut out, &format!("physblock:loconautics/{sheet}"), *w, *h, new.as_ref().unwrap_or(first));
+            cut(&mut out, &format!("loconautics:ctm/{sheet}"), *w, *h, new.as_ref().unwrap_or(first));
         }
         if let (Some(rgba), Some(sprite)) = (new, whole.and_then(|w| id(&w))) {
             out.push(SpriteSourceOutput::Pixels { sprite, width: *w as u32, height: *h as u32, rgba });
@@ -135,7 +135,7 @@ pub(crate) fn answer(event: &mut mod_api::SpriteSourceReadEvent<'_>) {
     let plain = (format!("boltedcasing/{PLAIN}/casing_connected"), format!("bolted/{PLAIN}/casing"));
     for (from, to) in wraps.into_iter().chain([plain]) {
         if let Some((w, h, sheet)) = file(&from) {
-            cut(&mut out, &format!("physblock:loconautics/{to}"), w, h, &sheet);
+            cut(&mut out, &format!("loconautics:ctm/{to}"), w, h, &sheet);
         }
     }
     // Recolor non-experimental colored blocks & items from their red textures in the jar.

@@ -11,7 +11,7 @@ use crate::glamx::IVec3;
 use std::sync::Arc;
 
 pub(crate) fn register(event: &mut mod_api::RegisterFaceSpritePickersEvent<'_>) {
-    let quarters = |sheet: String| (0..4).map(move |q| format!("physblock:loconautics/{sheet}/{q}"));
+    let quarters = |sheet: String| (0..4).map(move |q| format!("loconautics:ctm/{sheet}/{q}"));
     for c in (0..COLORS).map(color) {
         for kind in GRATES {
             let mut sprites = vec![format!("loconautics:block/block/grate/{c}/{kind}")];

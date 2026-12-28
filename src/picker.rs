@@ -127,7 +127,7 @@ pub(super) fn register(r: &mut dyn Registrar) {
     );
     let mut payloads = r.payload_handlers();
     let mut v = payloads.registrar("1");
-    let _ = SEND.set(v.play_to_server_typed(PayloadId("physblock:block_variant_apply".into()), |msg: Apply, cx| {
+    let _ = SEND.set(v.play_to_server_typed(PayloadId("loconautics:block_variant_apply".into()), |msg: Apply, cx| {
         let p = cx.player().map_err(|e| format!("{e:?}"))?;
         let mut q = ASKED.lock().unwrap_or_else(|e| e.into_inner());
         if q.len() < 256 && msg.block.len() < 128 {
