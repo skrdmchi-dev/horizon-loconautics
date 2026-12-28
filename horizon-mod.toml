@@ -1,4 +1,4 @@
-id = "loconautics"
+﻿id = "loconautics"
 name = "Loconautics"
 version = "0.1.0"
 description = "Loconautics port for Horizon, connects to physblock API"
@@ -7,7 +7,6 @@ license = "GPL-3.0-only"
 api = "0.2"
 side = "both"
 capabilities = ["registries"]
-namespaces = ["loconautics"]
 
 [dependencies]
 physblock = "^0.1"
