@@ -1,10 +1,4 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "physblock:addon",
-      "mod": "loconautics"
-    }
-  ],
   "type": "create:item_application",
   "ingredients": [
     "#c:stripped_logs",

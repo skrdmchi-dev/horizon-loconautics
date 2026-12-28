@@ -195,6 +195,7 @@ impl Hooks for Loconautics {
             r.block_part(key, Dyed);
             pb::wrench::allow(&casing);
             pb::encasing::shaft(&casing, &shaft, Some(&casing));
+            pb::fluids::register_encased_pipe(&format!("{base}_encased_fluid_pipe"));
             pb::kinetics::KineticBlock::new(&shaft).register(r);
             let block = casing.clone();
             pb::clicks::takes(&casing, move |_, held| is_dye(held) || filled(&block, held, 0).is_some());

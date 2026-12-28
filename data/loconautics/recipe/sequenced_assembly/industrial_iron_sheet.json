@@ -1,10 +1,4 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "physblock:addon",
-      "mod": "loconautics"
-    }
-  ],
   "type": "create:sequenced_assembly",
   "ingredient": "create:iron_sheet",
   "results": [
