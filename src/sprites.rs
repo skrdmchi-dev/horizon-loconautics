@@ -142,7 +142,7 @@ pub(crate) fn answer(event: &mut mod_api::SpriteSourceReadEvent<'_>) {
 }
 
 /// The parts of a connected sheet as sprites `<name>/<number>`.
-pub(in crate::addons) fn cut(out: &mut Vec<SpriteSourceOutput>, name: &str, w: usize, h: usize, sheet: &[u8]) {
+pub(crate) fn cut(out: &mut Vec<SpriteSourceOutput>, name: &str, w: usize, h: usize, sheet: &[u8]) {
     let (tw, th) = (w / GRID, h / GRID);
     for n in (0..GRID * GRID).filter(|_| tw > 0 && th > 0) {
         let (x, y) = (n % GRID * tw, n / GRID * th);

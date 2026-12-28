@@ -7,7 +7,7 @@
 
 use super::{COLORS, GRATES, WRAPS, bolted_name, color};
 use mod_api::{BlockAndTintGetter, BlockState, FaceSpritePicker, PickedFace, SpritePick};
-use rapier3d_f64::glamx::IVec3;
+use crate::glamx::IVec3;
 use std::sync::Arc;
 
 pub(crate) fn register(event: &mut mod_api::RegisterFaceSpritePickersEvent<'_>) {
@@ -34,7 +34,7 @@ pub(crate) fn register(event: &mut mod_api::RegisterFaceSpritePickersEvent<'_>) 
 }
 
 /// The tile `n` of an 8 by 8 sheet whose four pictures start at `first`.
-pub(in crate::addons) fn tile(first: u32, n: usize) -> SpritePick {
+pub(crate) fn tile(first: u32, n: usize) -> SpritePick {
     let (x, y) = (n % 8, n / 8);
     let (u, v) = ((x % 4) as f32 / 4.0, (y % 4) as f32 / 4.0);
     SpritePick::Sprite { sprite: first + (y / 4 * 2 + x / 4) as u32, uv: [u, v, u + 0.25, v + 0.25] }
@@ -42,7 +42,7 @@ pub(in crate::addons) fn tile(first: u32, n: usize) -> SpritePick {
 
 /// `CTContext`
 #[derive(Clone, Copy, Default)]
-pub(in crate::addons) struct Context {
+pub(crate) struct Context {
     pub up: bool,
     pub down: bool,
     pub left: bool,
@@ -54,7 +54,7 @@ pub(in crate::addons) struct Context {
 }
 
 /// `buildContext`: what `joins` says of the places around, by the ways right and up on the sheet.
-pub(in crate::addons) fn context(side: IVec3, flip_h: bool, flip_v: bool, joins: impl Fn(IVec3) -> bool) -> Context {
+pub(crate) fn context(side: IVec3, flip_h: bool, flip_v: bool, joins: impl Fn(IVec3) -> bool) -> Context {
     let mut v = if side.y == 0 { IVec3::Y } else { IVec3::NEG_Z };
     let mut h = if side.x != 0 { IVec3::Z } else { IVec3::NEG_X };
     if side.max_element() > 0 {
@@ -79,7 +79,7 @@ pub(in crate::addons) fn context(side: IVec3, flip_h: bool, flip_v: bool, joins:
 }
 
 /// `AllCTTypes.OMNIDIRECTIONAL`
-pub(in crate::addons) fn omni(c: Context) -> usize {
+pub(crate) fn omni(c: Context) -> usize {
     let n = |b: bool| i32::from(b);
     let (mut x, mut y) = (n(c.up) + 2 * n(c.down), n(c.left) + 2 * n(c.right));
     let borders = 4 - n(c.up) - n(c.down) - n(c.left) - n(c.right);
