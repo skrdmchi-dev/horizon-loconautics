@@ -7,12 +7,8 @@
     " A "
   ],
   "key": {
-    "A": {
-      "item": "loconautics:industrial_iron_rod"
-    },
-    "B": {
-      "item": "loconautics:industrial_iron_sheet"
-    }
+    "A": "loconautics:industrial_iron_rod",
+    "B": "loconautics:industrial_iron_sheet"
   },
   "result": {
     "id": "loconautics:steel_cable",

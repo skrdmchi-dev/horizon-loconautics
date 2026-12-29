@@ -7,18 +7,10 @@
     " D "
   ],
   "key": {
-    "A": {
-      "item": "minecraft:compass"
-    },
-    "B": {
-      "item": "create:brass_ingot"
-    },
-    "C": {
-      "item": "simulated:swivel_bearing"
-    },
-    "D": {
-      "item": "minecraft:redstone"
-    }
+    "A": "minecraft:compass",
+    "B": "create:brass_ingot",
+    "C": "simulated:swivel_bearing",
+    "D": "minecraft:redstone"
   },
   "result": {
     "id": "loconautics:turntable_bearing",

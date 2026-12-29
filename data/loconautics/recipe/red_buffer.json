@@ -6,15 +6,9 @@
     "ACA"
   ],
   "key": {
-    "A": {
-      "item": "create:copycat_panel"
-    },
-    "B": {
-      "item": "create:andesite_alloy"
-    },
-    "C": {
-      "item": "create:industrial_iron_block"
-    }
+    "A": "create:copycat_panel",
+    "B": "create:andesite_alloy",
+    "C": "create:industrial_iron_block"
   },
   "result": {
     "id": "loconautics:red_buffer",

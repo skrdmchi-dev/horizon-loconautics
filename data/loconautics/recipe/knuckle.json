@@ -6,15 +6,9 @@
     "BCB"
   ],
   "key": {
-    "A": {
-      "item": "loconautics:copycat_headstock"
-    },
-    "B": {
-      "item": "loconautics:industrial_iron_sheet"
-    },
-    "C": {
-      "item": "create:industrial_iron_block"
-    }
+    "A": "loconautics:copycat_headstock",
+    "B": "loconautics:industrial_iron_sheet",
+    "C": "create:industrial_iron_block"
   },
   "result": {
     "id": "loconautics:knuckle",

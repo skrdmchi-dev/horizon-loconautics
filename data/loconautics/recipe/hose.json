@@ -7,15 +7,9 @@
     "ABA"
   ],
   "key": {
-    "A": {
-      "item": "minecraft:dried_kelp"
-    },
-    "B": {
-      "item": "create:iron_sheet"
-    },
-    "C": {
-      "item": "create:fluid_pipe"
-    }
+    "A": "minecraft:dried_kelp",
+    "B": "create:iron_sheet",
+    "C": "create:fluid_pipe"
   },
   "result": {
     "id": "loconautics:hose",

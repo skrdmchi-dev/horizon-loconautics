@@ -7,15 +7,9 @@
     "G"
   ],
   "key": {
-    "L": {
-      "item": "create:redstone_link"
-    },
-    "B": {
-      "item": "create:industrial_iron_block"
-    },
-    "G": {
-      "item": "simulated:directional_gearshift"
-    }
+    "L": "create:redstone_link",
+    "B": "create:industrial_iron_block",
+    "G": "simulated:directional_gearshift"
   },
   "result": {
     "id": "loconautics:bearing_axle",

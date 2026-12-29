@@ -367,6 +367,10 @@ impl Hooks for Loconautics {
         pb::wrench::allow("loconautics:copycat_light");
     }
 
+    fn register_sprite_sources(&self, _cx: &RegistrationContext, e: &mut mod_api::RegisterSpriteSourcesEvent<'_>) {
+        e.sources.push(sprites::SOURCE.into());
+    }
+
     fn sprite_source_read(&self, _cx: &RegistrationContext, e: &mut mod_api::SpriteSourceReadEvent<'_>) {
         sprites::answer(e);
     }

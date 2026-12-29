@@ -7,15 +7,9 @@
     "D "
   ],
   "key": {
-    "A": {
-      "item": "minecraft:glass_pane"
-    },
-    "B": {
-      "item": "loconautics:industrial_iron_sheet"
-    },
-    "D": {
-      "item": "minecraft:black_dye"
-    }
+    "A": "minecraft:glass_pane",
+    "B": "loconautics:industrial_iron_sheet",
+    "D": "minecraft:black_dye"
   },
   "result": {
     "id": "loconautics:black_double_headlight",

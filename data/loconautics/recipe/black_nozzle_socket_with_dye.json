@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "loconautics:nozzle_sockets"
-    },
-    {
-      "tag": "c:dyes/black"
-    }
+    "#loconautics:nozzle_sockets",
+    "#c:dyes/black"
   ],
   "result": {
     "id": "loconautics:black_nozzle_socket",

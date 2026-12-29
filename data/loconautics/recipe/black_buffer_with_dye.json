@@ -7,18 +7,10 @@
     " D "
   ],
   "key": {
-    "A": {
-      "item": "create:copycat_panel"
-    },
-    "B": {
-      "item": "create:andesite_alloy"
-    },
-    "C": {
-      "item": "create:industrial_iron_block"
-    },
-    "D": {
-      "item": "minecraft:black_dye"
-    }
+    "A": "create:copycat_panel",
+    "B": "create:andesite_alloy",
+    "C": "create:industrial_iron_block",
+    "D": "minecraft:black_dye"
   },
   "result": {
     "id": "loconautics:black_buffer",

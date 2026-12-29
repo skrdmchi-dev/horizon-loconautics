@@ -7,21 +7,11 @@
     " E "
   ],
   "key": {
-    "A": {
-      "item": "loconautics:industrial_iron_sheet"
-    },
-    "B": {
-      "item": "create:fluid_pipe"
-    },
-    "C": {
-      "item": "create:shaft"
-    },
-    "D": {
-      "item": "minecraft:dried_kelp"
-    },
-    "E": {
-      "item": "create:industrial_iron_block"
-    }
+    "A": "loconautics:industrial_iron_sheet",
+    "B": "create:fluid_pipe",
+    "C": "create:shaft",
+    "D": "minecraft:dried_kelp",
+    "E": "create:industrial_iron_block"
   },
   "result": {
     "id": "loconautics:hose_winch",

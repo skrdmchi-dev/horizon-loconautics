@@ -6,12 +6,8 @@
     "ABA"
   ],
   "key": {
-    "A": {
-      "item": "loconautics:industrial_iron_sheet"
-    },
-    "B": {
-      "item": "minecraft:redstone_lamp"
-    }
+    "A": "loconautics:industrial_iron_sheet",
+    "B": "minecraft:redstone_lamp"
   },
   "result": {
     "id": "loconautics:red_big_headlight",

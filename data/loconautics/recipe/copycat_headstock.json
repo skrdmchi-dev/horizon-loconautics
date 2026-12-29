@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "create:zinc_ingot"
-  },
+  "ingredient": "create:zinc_ingot",
   "result": {
     "id": "loconautics:copycat_headstock",
     "count": 4

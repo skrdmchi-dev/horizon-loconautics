@@ -6,12 +6,8 @@
     "B"
   ],
   "key": {
-    "A": {
-      "item": "minecraft:glass_pane"
-    },
-    "B": {
-      "item": "create:copycat_step"
-    }
+    "A": "minecraft:glass_pane",
+    "B": "create:copycat_step"
   },
   "result": {
     "id": "loconautics:copycat_light",

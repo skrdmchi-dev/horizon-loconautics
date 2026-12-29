@@ -6,15 +6,9 @@
     "ACA"
   ],
   "key": {
-    "A": {
-      "item": "minecraft:iron_ingot"
-    },
-    "B": {
-      "item": "loconautics:industrial_iron_sheet"
-    },
-    "C": {
-      "item": "create:fluid_pipe"
-    }
+    "A": "minecraft:iron_ingot",
+    "B": "loconautics:industrial_iron_sheet",
+    "C": "create:fluid_pipe"
   },
   "result": {
     "id": "loconautics:hose_connector",

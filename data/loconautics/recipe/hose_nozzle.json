@@ -7,18 +7,10 @@
     " D "
   ],
   "key": {
-    "A": {
-      "item": "create:fluid_pipe"
-    },
-    "B": {
-      "item": "minecraft:iron_ingot"
-    },
-    "C": {
-      "item": "loconautics:industrial_iron_sheet"
-    },
-    "D": {
-      "item": "create:shaft"
-    }
+    "A": "create:fluid_pipe",
+    "B": "minecraft:iron_ingot",
+    "C": "loconautics:industrial_iron_sheet",
+    "D": "create:shaft"
   },
   "result": {
     "id": "loconautics:hose_nozzle",

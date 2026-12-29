@@ -5,12 +5,8 @@
     "AB"
   ],
   "key": {
-    "A": {
-      "item": "create:precision_mechanism"
-    },
-    "B": {
-      "item": "loconautics:industrial_iron_sheet"
-    }
+    "A": "create:precision_mechanism",
+    "B": "loconautics:industrial_iron_sheet"
   },
   "result": {
     "id": "loconautics:locomotive_gauge",

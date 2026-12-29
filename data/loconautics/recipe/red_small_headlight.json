@@ -6,12 +6,8 @@
     "B"
   ],
   "key": {
-    "A": {
-      "item": "minecraft:glass_pane"
-    },
-    "B": {
-      "item": "loconautics:industrial_iron_sheet"
-    }
+    "A": "minecraft:glass_pane",
+    "B": "loconautics:industrial_iron_sheet"
   },
   "result": {
     "id": "loconautics:red_small_headlight",

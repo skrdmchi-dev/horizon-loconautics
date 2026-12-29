@@ -7,21 +7,11 @@
     "TPT"
   ],
   "key": {
-    "L": {
-      "item": "create:analog_lever"
-    },
-    "S": {
-      "item": "loconautics:industrial_iron_sheet"
-    },
-    "C": {
-      "item": "create:railway_casing"
-    },
-    "T": {
-      "item": "create:transmitter"
-    },
-    "P": {
-      "item": "create:precision_mechanism"
-    }
+    "L": "create:analog_lever",
+    "S": "loconautics:industrial_iron_sheet",
+    "C": "create:railway_casing",
+    "T": "create:transmitter",
+    "P": "create:precision_mechanism"
   },
   "result": {
     "id": "loconautics:red_analog_controller",
