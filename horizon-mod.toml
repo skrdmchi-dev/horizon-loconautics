@@ -1,4 +1,4 @@
-﻿id = "loconautics"
+id = "loconautics"
 name = "Loconautics"
 version = "0.1.0"
 description = "Loconautics port for Horizon, connects to physblock API"
