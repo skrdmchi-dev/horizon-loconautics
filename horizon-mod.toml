@@ -1,6 +1,6 @@
 id = "loconautics"
 name = "Loconautics"
-version = "0.1.0"
+version = "0.1.1"
 description = "Loconautics port for Horizon, connects to physblock API"
 authors = []
 license = "GPL-3.0-only"
@@ -18,7 +18,7 @@ mixins = "4b21053b491513f3991272cca1898e39889de06c"
 
 [[jar]]
 id = "loconautics"
-version = "0.1.5BETA"
+version = "0.1.1"
 sha512 = "53d4a921b5dad147f49d81dfea06f523aafbc92b41da34f4772b5ca95df469261715eb9659cc1b44499164c0fff2486cabde67fbe6968468826caaaa141dbe67"
 url = "https://cdn.modrinth.com/data/VeDZqxHa/versions/dG5XuXq7/loconautics-0.1.5BETA.jar"
 take = ["assets/loconautics"]
