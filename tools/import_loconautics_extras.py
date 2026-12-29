@@ -7,8 +7,8 @@ Strictly respects license:
 import json, os, zipfile, tomllib
 from pathlib import Path
 
-REPO = Path(r"C:\Users\skrdm\Downloads\create mod on horizon\addon-repos\horizon-loconautics")
-SRC = Path(r"C:\Users\skrdm\Downloads\create mod on horizon\addon-sources\Create-Loconautics")
+REPO = Path(__file__).resolve().parent.parent
+SRC = Path(os.environ.get("LOCONAUTICS_SRC", str(REPO.parent.parent / "addon-sources" / "Create-Loconautics")))
 
 DYES = [
     "white", "light_gray", "gray", "black", "brown", "red", "orange", "yellow",
