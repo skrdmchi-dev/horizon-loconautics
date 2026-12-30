@@ -1,6 +1,3 @@
 {
-  "parent": "loconautics:block/dashboard/red/block",
-  "textures": {
-    "particle": "loconautics:block/dashboard/black"
-  }
+  "parent": "loconautics:block/dashboard/black/single"
 }
