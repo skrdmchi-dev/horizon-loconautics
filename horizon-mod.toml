@@ -1,6 +1,6 @@
 id = "loconautics"
 name = "Loconautics"
-version = "0.1.2"
+version = "0.1.3"
 description = "Loconautics port for Horizon, connects to physblock API"
 authors = []
 license = "GPL-3.0-only"
@@ -13,7 +13,7 @@ physblock = "^0.1"
 
 [native]
 game = "26.4.1"
-horizon = "a397caeaceaf33013856fcc42e439022effa5edb"
+horizon = "0632bb989214233e82dcd837950a521c15d97d02"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
 
 [[jar]]
